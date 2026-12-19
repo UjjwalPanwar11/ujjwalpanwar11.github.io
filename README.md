@@ -1,11 +1,11 @@
 # Ujjwal Panwar
 
-[View my portfolio](https://ujjwalpanwar11.github.io/)
+[Portfolio](https://ujjwalpanwar11.github.io/) · [Résumé](https://ujjwalpanwar11.github.io/Ujjwal_Panwar_Resume.pdf)
 
-I am a software tester and product analyst based in Melbourne. My portfolio includes the DiDi ANZ industry capstone at RMIT, [Melbourne coffee shop analytics](https://github.com/UjjwalPanwar11/melbourne-coffee-shop-analysis), and projects in fundraising analytics, systems analysis and risk management.
+My portfolio covers business analysis, product development, generative AI and process automation. It includes work from my RMIT industry capstone with DiDi ANZ, my [Melbourne coffee shop analysis](https://github.com/UjjwalPanwar11/melbourne-coffee-shop-analysis), and an interactive example of support ticket routing.
 
-## Website
+## Site
 
-The site runs on GitHub Pages from the root of the main branch. To preview it locally, run `python3 -m http.server 8000` in the repository and open [localhost](http://localhost:8000/). No build or package installation is required.
+GitHub Pages serves the site directly from the main branch. No build step is needed. Page content lives in `index.html`, the layout in `style.css`, and the galleries and sample workflow in `portfolio.js`. The ticket example runs locally in the browser.
 
-The page content is in `index.html`, styling in `style.css` and gallery behaviour in `portfolio.js`. The images in `assets/` include the team’s Figma prototype with example data and the six dashboard pages from the coffee shop analysis.
+[DM Sans](assets/fonts/OFL.txt) is included under the SIL Open Font License.

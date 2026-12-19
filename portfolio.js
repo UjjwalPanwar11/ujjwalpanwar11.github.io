@@ -31,7 +31,7 @@ const featured = [
   {
     title: 'DiDi Campaign Pulse',
     label: 'RMIT industry capstone',
-    summary: 'Which campaigns need attention, and can the team trust the numbers?',
+    summary: 'A reporting prototype that flags campaign issues and gaps in the data.',
     link: '#didi-project',
     image: 'campaign-control.jpg',
     caption: 'DiDi Campaign Pulse · Control Tower'
@@ -39,7 +39,7 @@ const featured = [
   {
     title: 'Catalyst fundraising analytics',
     label: 'Tableau · RMIT coursework',
-    summary: 'How much of the charity’s revenue comes from its most generous donors?',
+    summary: 'The top 5% of donors accounted for half the revenue in this study.',
     link: '#catalyst-project',
     image: 'catalyst.jpg',
     caption: 'Catalyst · Fundraising dashboard'
@@ -47,7 +47,7 @@ const featured = [
   {
     title: 'Melbourne coffee shops',
     label: 'Independent Power BI project',
-    summary: 'Do loyalty members spend more than other customers across ten Melbourne cafés?',
+    summary: 'I compared customer spending and loyalty across ten Melbourne cafés.',
     link: '#coffee-project',
     image: 'coffee-1.png',
     caption: 'Melbourne coffee shops · Overview'
@@ -157,3 +157,59 @@ if (typeof dialog.showModal === 'function') {
   });
   dialog.addEventListener('close', () => picture.removeAttribute('src'));
 }
+
+// This example runs locally. The type sets the owner, while impact and available workarounds set priority.
+const issue = document.querySelector('#issue');
+const blocked = document.querySelector('#blocked');
+const rules = {
+  reply: ['AI product team', 'Compare the prompt and response with the expected answer.'],
+  login: ['Account support', 'Check account status and recent sign-in errors.'],
+  payment: ['Payments team', 'Check the payment status before suggesting another attempt.']
+};
+
+function routeTicket(type, several, noWorkaround) {
+  const [owner, action] = rules[type];
+  if (several && noWorkaround) {
+    return { owner, priority: 'Urgent', action: 'Alert the incident lead. ' + action };
+  }
+  if (several || noWorkaround) {
+    const next = several ? 'Group the related reports. ' : 'Prioritise the blocked customer. ';
+    return { owner, priority: 'High', action: next + action };
+  }
+  return { owner, priority: 'Standard', action };
+}
+
+function updateTicket() {
+  const several = document.querySelector('input[name="scope"]:checked').value === 'many';
+  const route = routeTicket(issue.value, several, blocked.checked);
+  document.querySelector('#owner').textContent = route.owner;
+  const priority = document.querySelector('#priority');
+  priority.textContent = route.priority;
+  priority.dataset.level = route.priority;
+  document.querySelector('#route-note').textContent = route.action;
+}
+document.querySelector('.demo').addEventListener('change', updateTicket);
+updateTicket();
+
+// Keep the navigation in step with the visible section, including direct links to project samples.
+const sections = Array.from(navLinks.querySelectorAll('a:not(.contact-link)'), link => ({
+  link, section: document.querySelector(link.hash)
+}));
+let activeLink;
+function updateNavigation() {
+  const position = Math.min(185, innerHeight * 0.28);
+  let current;
+  for (const { link, section } of sections) {
+    if (section.getBoundingClientRect().top <= position) current = link;
+  }
+  if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+    current = sections[sections.length - 1].link;
+  }
+  if (current === activeLink) return;
+  activeLink?.removeAttribute('aria-current');
+  current?.setAttribute('aria-current', 'location');
+  activeLink = current;
+}
+window.addEventListener('scroll', updateNavigation, { passive: true });
+window.addEventListener('resize', updateNavigation);
+updateNavigation();
