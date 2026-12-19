@@ -1,6 +1,6 @@
 # Ujjwal Panwar
 
-[Portfolio](https://ujjwalpanwar11.github.io/) · [Résumé](https://ujjwalpanwar11.github.io/Ujjwal_Panwar_Resume.pdf)
+[Portfolio](https://ujjwalpanwar11.github.io/) · [Resume](https://ujjwalpanwar11.github.io/Ujjwal_Panwar_Resume.pdf)
 
 My portfolio covers business analysis, product development, generative AI and process automation. It includes work from my RMIT industry capstone with DiDi ANZ, my [Melbourne coffee shop analysis](https://github.com/UjjwalPanwar11/melbourne-coffee-shop-analysis), and an interactive example of support ticket routing.
 
